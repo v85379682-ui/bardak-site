@@ -54,6 +54,16 @@
       font-weight: 800; transition: transform .2s, background .2s;
     }
     .button:hover { background: #fff; transform: translateY(-3px); }
+    .button-secondary {
+      background: transparent; color: #fff; border: 2px solid #fff;
+      margin-left: 10px;
+    }
+    .button-secondary:hover { background: #fff; color: #171715; }
+    .action-buttons { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .action-buttons .button { margin-top: 30px; }
+    .contacts .action-buttons { margin-top: 24px; }
+    .contacts .button-secondary { color: #171715; border-color: #171715; }
+    .contacts .button-secondary:hover { background: #fff; border-color: #fff; }
     section { padding: 88px 8%; }
     .section-title { font-size: clamp(34px, 5vw, 50px); line-height: 1.12; margin: 18px 0 30px; }
     .about-text { max-width: 680px; color: #bdbdb8; font-size: 17px; line-height: 1.9; }
@@ -112,6 +122,7 @@
       <a href="#menu">Меню</a>
       <a href="#gallery">Фото</a>
       <a href="#contacts">Контакты</a>
+      <a href="#contacts" class="nav-booking">Забронировать</a>
     </nav>
   </header>
 
@@ -124,7 +135,10 @@
         <div class="label">РЕСТОРАН · ТВЕРЬ</div>
         <h1>ВКУСНО.<br><span>ШУМНО.</span><br>ПО-СВОЕМУ.</h1>
         <p>Место для встреч, разговоров и любимых блюд.</p>
-        <a href="#menu" class="button">ПОСМОТРЕТЬ МЕНЮ ↗</a>
+        <div class="action-buttons">
+          <a href="#menu" class="button">ПОСМОТРЕТЬ МЕНЮ ↗</a>
+          <a href="#contacts" class="button button-secondary">ЗАКАЗ И БРОНЬ ↗</a>
+        </div>
       </div>
     </div>
 
@@ -171,8 +185,11 @@
       <div class="label">04 / КОНТАКТЫ</div>
       <h2 class="section-title">Ждём в гости!</h2>
       <p>Тверь, ул. Луначарского, 32, корп. 1</p>
-      <p>Телефон необходимо уточнить у ресторана.</p>
-      <a class="button" href="https://yandex.ru/maps/?text=Тверь%20Луначарского%2032к1" target="_blank" rel="noopener noreferrer">ПОСТРОИТЬ МАРШРУТ ↗</a>
+      <p>Чтобы заказать или забронировать столик, свяжитесь с рестораном. Номер телефона пока не добавлен — его нужно уточнить.</p>
+      <div class="action-buttons">
+        <a class="button" href="https://yandex.ru/maps/?text=Тверь%20Луначарского%2032к1" target="_blank" rel="noopener noreferrer">ПОСТРОИТЬ МАРШРУТ ↗</a>
+        <a class="button button-secondary" href="#menu">ВЫБРАТЬ БЛЮДА ↗</a>
+      </div>
     </section>
   </main>
 
