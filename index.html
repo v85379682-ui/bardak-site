@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#171715">
-  <meta name="description" content="БАРДАК — ресторан в Твери. Место для встреч, разговоров и любимых блюд.">
+  <meta name="description" content="БАРДАК — ресторан в Твери на улице Луначарского. Меню, контакты и переход к заказу через VK.">
   <title>БАРДАК — ресторан в Твери</title>
   <link rel="preconnect" href="https://images.unsplash.com">
   <style>
@@ -126,7 +126,10 @@
       h1 { font-size: clamp(47px, 12vw, 76px); letter-spacing: -2px; }
       .hero p { font-size: 15px; }
       section { padding: 68px 7%; }
-      .cards, .gallery, .booking-wrap { grid-template-columns: 1fr; }\n      .booking-form { padding: 20px; }\n      .form-grid { grid-template-columns: 1fr; }\n      .field.full { grid-column: auto; }
+      .cards, .gallery, .booking-wrap { grid-template-columns: 1fr; }
+      .booking-form { padding: 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
       .card img, .gallery img { height: 250px; }
       .card-info { padding: 20px; }
     }
@@ -142,9 +145,11 @@
     <nav aria-label="Основная навигация">
       <a href="#about">О нас</a>
       <a href="#menu">Меню</a>
-      <a href="#gallery">Фото</a>\n      <a href="#booking">Бронь</a>
+      <a href="#gallery">Фото</a>
+      <a href="#booking">Бронь</a>
       <a href="#contacts">Контакты</a>
-      <a href="#contacts" class="nav-booking">Забронировать</a>
+      <a href="https://vk.ru/club100873875" target="_blank" rel="noopener noreferrer">Заказ в VK ↗</a>
+      <a href="#booking" class="nav-booking">Забронировать</a>
     </nav>
   </header>
 
@@ -159,7 +164,7 @@
         <p>Место для встреч, разговоров и любимых блюд.</p>
         <div class="action-buttons">
           <a href="#menu" class="button">ПОСМОТРЕТЬ МЕНЮ ↗</a>
-          <a href="#booking" class="button button-secondary">ЗАБРОНИРОВАТЬ ↗</a>
+          <a href="https://vk.ru/club100873875" target="_blank" rel="noopener noreferrer" class="button button-secondary">ЗАКАЗАТЬ В VK ↗</a>
         </div>
       </div>
     </div>
@@ -172,26 +177,27 @@
 
     <section class="menu-section" id="menu">
       <div class="label">02 / НАШЕ МЕНЮ</div>
-      <h2 class="section-title">Есть из чего <span class="orange">выбрать.</span></h2>
+      <h2 class="section-title">Выбирай, что <span class="orange">по вкусу.</span></h2>
       <div class="cards">
         <article class="card">
-          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85" alt="Аппетитный бургер" loading="lazy">
-          <div class="card-info"><h3>Бургеры</h3><p>Сытные блюда для хорошего аппетита.</p></div>
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85" alt="Бургер — иллюстративное фото" loading="lazy">
+          <div class="card-info"><h3>Бургеры</h3><p>С говядиной, курицей и свининой.</p></div>
         </article>
         <article class="card">
-          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85" alt="Свежий салат" loading="lazy">
-          <div class="card-info"><h3>Салаты</h3><p>Свежие ингредиенты и яркие сочетания.</p></div>
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85" alt="Блюдо на гриле — иллюстративное фото" loading="lazy">
+          <div class="card-info"><h3>Шашлык и гриль</h3><p>Свинина, цыплёнок и индейка на гриле.</p></div>
         </article>
         <article class="card">
-          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85" alt="Горячее блюдо" loading="lazy">
-          <div class="card-info"><h3>Горячие блюда</h3><p>Для полноценного обеда или ужина.</p></div>
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=85" alt="Закуски — иллюстративное фото" loading="lazy">
+          <div class="card-info"><h3>Street-food</h3><p>Сет «Бардак», Мюнхенская тарелка и открытая шаварма.</p></div>
         </article>
         <article class="card">
-          <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=85" alt="Десерт" loading="lazy">
-          <div class="card-info"><h3>Десерты</h3><p>Сладкое завершение вечера.</p></div>
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85" alt="Салат — иллюстративное фото" loading="lazy">
+          <div class="card-info"><h3>Салаты</h3><p>Классические и авторские сочетания.</p></div>
         </article>
       </div>
-      <p style="color:#aaa;margin-top:24px;font-size:12px">Демонстрационные категории и фотографии. Меню необходимо согласовать с рестораном.</p>
+      <p style="color:#aaa;margin-top:24px;font-size:12px">Категории и примеры блюд собраны по открытым каталогам меню. Цены и наличие нужно подтвердить у ресторана. Фотографии — иллюстративные, не фотографии блюд заведения.</p>
+      <a class="button" href="https://vk.ru/club100873875" target="_blank" rel="noopener noreferrer">ОТКРЫТЬ МЕНЮ И ЗАКАЗ В VK ↗</a>
     </section>
 
     <section class="booking-section" id="booking">
@@ -263,15 +269,17 @@
       <div class="label">05 / КОНТАКТЫ</div>
       <h2 class="section-title">Ждём в гости!</h2>
       <p>Тверь, ул. Луначарского, 32, корп. 1</p>
-      <p>Адрес и контакты необходимо подтвердить у ресторана перед запуском сайта.</p>
+      <p>Для заказа и связи: <a href="https://vk.ru/club100873875" target="_blank" rel="noopener noreferrer" style="color:#171715;font-weight:800">сообщество ресторана ВКонтакте ↗</a></p>
+      <p style="font-size:13px">Адрес и контактные данные следует подтвердить у владельца перед публикацией.</p>
       <div class="action-buttons">
         <a class="button" href="https://yandex.ru/maps/?text=Тверь%20Луначарского%2032к1" target="_blank" rel="noopener noreferrer">ПОСТРОИТЬ МАРШРУТ ↗</a>
-        <a class="button button-secondary" href="#booking">ЗАБРОНИРОВАТЬ ↗</a>\n        <a class="button button-secondary" href="#menu">ВЫБРАТЬ БЛЮДА ↗</a>
+        <a class="button button-secondary" href="https://vk.ru/club100873875" target="_blank" rel="noopener noreferrer">НАПИСАТЬ В VK ↗</a>
+        <a class="button button-secondary" href="#menu">ВЫБРАТЬ БЛЮДА ↗</a>
       </div>
     </section>
   </main>
 
-  <footer>БАРДАК · ТВЕРЬ · ДЕМОНСТРАЦИОННЫЙ МАКЕТ</footer>
+  <footer>БАРДАК · ТВЕРЬ · ПРЕЗЕНТАЦИОННЫЙ МАКЕТ · НЕ ОФИЦИАЛЬНЫЙ САЙТ</footer>
   <script>
     // Demo only: no booking request is transmitted or stored.
     const bookingDate = document.getElementById('booking-date');
