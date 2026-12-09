@@ -82,6 +82,28 @@
       display: block; width: 100%; height: 320px;
       object-fit: cover; background: #30302b;
     }
+    .booking-section { background: #1d1d1a; }
+    .booking-wrap { display: grid; grid-template-columns: .85fr 1.15fr; gap: 48px; align-items: start; }
+    .booking-intro { color: #bdbdb8; max-width: 420px; }
+    .booking-intro p { margin-top: 14px; }
+    .booking-note { margin-top: 24px; padding: 16px 18px; border-left: 3px solid #ff572d; background: #292925; color: #c9c9c2; font-size: 13px; }
+    .booking-form { padding: 30px; background: #292925; border: 1px solid #41413a; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 13px; font-weight: 700; color: #f0f0eb; }
+    .field input, .field select, .field textarea {
+      width: 100%; min-height: 48px; padding: 12px 13px;
+      border: 1px solid #55554d; border-radius: 0; outline: none;
+      background: #1b1b18; color: #fff; font: inherit;
+    }
+    .field textarea { min-height: 100px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: #ff572d; box-shadow: 0 0 0 2px rgba(255,87,45,.18); }
+    .field input::placeholder, .field textarea::placeholder { color: #92928a; }
+    .booking-form .button { border: 0; cursor: pointer; font: inherit; font-weight: 800; }
+    .form-footnote { color: #aaa99f; font-size: 12px; margin-top: 14px; line-height: 1.6; }
+    .form-status { display: none; margin-top: 18px; padding: 14px 16px; border-left: 3px solid #ff572d; background: #1b1b18; color: #fff; }
+    .form-status.visible { display: block; }
     .contacts { background: #ff572d; color: #171715; }
     .contacts .label { color: #171715; }
     .contacts p { margin: 14px 0; font-size: 18px; }
@@ -104,7 +126,7 @@
       h1 { font-size: clamp(47px, 12vw, 76px); letter-spacing: -2px; }
       .hero p { font-size: 15px; }
       section { padding: 68px 7%; }
-      .cards, .gallery { grid-template-columns: 1fr; }
+      .cards, .gallery, .booking-wrap { grid-template-columns: 1fr; }\n      .booking-form { padding: 20px; }\n      .form-grid { grid-template-columns: 1fr; }\n      .field.full { grid-column: auto; }
       .card img, .gallery img { height: 250px; }
       .card-info { padding: 20px; }
     }
@@ -120,7 +142,7 @@
     <nav aria-label="Основная навигация">
       <a href="#about">О нас</a>
       <a href="#menu">Меню</a>
-      <a href="#gallery">Фото</a>
+      <a href="#gallery">Фото</a>\n      <a href="#booking">Бронь</a>
       <a href="#contacts">Контакты</a>
       <a href="#contacts" class="nav-booking">Забронировать</a>
     </nav>
@@ -137,7 +159,7 @@
         <p>Место для встреч, разговоров и любимых блюд.</p>
         <div class="action-buttons">
           <a href="#menu" class="button">ПОСМОТРЕТЬ МЕНЮ ↗</a>
-          <a href="#contacts" class="button button-secondary">ЗАКАЗ И БРОНЬ ↗</a>
+          <a href="#booking" class="button button-secondary">ЗАБРОНИРОВАТЬ ↗</a>
         </div>
       </div>
     </div>
@@ -172,8 +194,64 @@
       <p style="color:#aaa;margin-top:24px;font-size:12px">Демонстрационные категории и фотографии. Меню необходимо согласовать с рестораном.</p>
     </section>
 
+    <section class="booking-section" id="booking">
+      <div class="label">03 / БРОНИРОВАНИЕ</div>
+      <div class="booking-wrap">
+        <div class="booking-intro">
+          <h2 class="section-title">Ваш столик<br><span class="orange">уже ждёт?</span></h2>
+          <p>Оставьте пожелания по визиту — в форме можно указать дату, время и количество гостей.</p>
+          <div class="booking-note">Демонстрационная форма: отправка заявок пока не подключена. После согласования с рестораном подключим реальный приём бронирований.</div>
+        </div>
+        <form class="booking-form" id="booking-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="guest-name">Ваше имя *</label>
+              <input id="guest-name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" maxlength="70" required>
+            </div>
+            <div class="field">
+              <label for="guest-phone">Телефон *</label>
+              <input id="guest-phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" maxlength="25" required>
+            </div>
+            <div class="field">
+              <label for="booking-date">Дата визита *</label>
+              <input id="booking-date" name="date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="booking-time">Время *</label>
+              <select id="booking-time" name="time" required>
+                <option value="">Выберите время</option>
+                <option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option>
+                <option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option>
+                <option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option>
+                <option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option>
+                <option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="guest-count">Количество гостей *</label>
+              <select id="guest-count" name="guests" required>
+                <option value="">Сколько вас будет?</option>
+                <option value="1">1 гость</option><option value="2">2 гостя</option>
+                <option value="3">3 гостя</option><option value="4">4 гостя</option>
+                <option value="5">5 гостей</option><option value="6">6 гостей</option>
+                <option value="7">7 гостей</option><option value="8">8 гостей</option>
+                <option value="9+">9 и более</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="booking-comment">Комментарий (необязательно)</label>
+              <textarea id="booking-comment" name="comment" placeholder="Например, пожелания по размещению" maxlength="500"></textarea>
+            </div>
+          </div>
+          <button class="button" type="submit">ОТПРАВИТЬ ЗАЯВКУ ↗</button>
+          <p class="form-footnote">Поля со звёздочкой обязательны. В этой демоверсии данные формы никуда не отправляются.</p>
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
     <section id="gallery">
-      <div class="label">03 / АТМОСФЕРА</div>
+      <div class="label">04 / АТМОСФЕРА</div>
       <h2 class="section-title">Встречаемся <span class="orange">за столом.</span></h2>
       <div class="gallery">
         <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=85" alt="Интерьер ресторана" loading="lazy">
@@ -182,17 +260,33 @@
     </section>
 
     <section class="contacts" id="contacts">
-      <div class="label">04 / КОНТАКТЫ</div>
+      <div class="label">05 / КОНТАКТЫ</div>
       <h2 class="section-title">Ждём в гости!</h2>
       <p>Тверь, ул. Луначарского, 32, корп. 1</p>
-      <p>Чтобы заказать или забронировать столик, свяжитесь с рестораном. Номер телефона пока не добавлен — его нужно уточнить.</p>
+      <p>Адрес и контакты необходимо подтвердить у ресторана перед запуском сайта.</p>
       <div class="action-buttons">
         <a class="button" href="https://yandex.ru/maps/?text=Тверь%20Луначарского%2032к1" target="_blank" rel="noopener noreferrer">ПОСТРОИТЬ МАРШРУТ ↗</a>
-        <a class="button button-secondary" href="#menu">ВЫБРАТЬ БЛЮДА ↗</a>
+        <a class="button button-secondary" href="#booking">ЗАБРОНИРОВАТЬ ↗</a>\n        <a class="button button-secondary" href="#menu">ВЫБРАТЬ БЛЮДА ↗</a>
       </div>
     </section>
   </main>
 
   <footer>БАРДАК · ТВЕРЬ · ДЕМОНСТРАЦИОННЫЙ МАКЕТ</footer>
+  <script>
+    // Demo only: no booking request is transmitted or stored.
+    const bookingDate = document.getElementById('booking-date');
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    bookingDate.min = localToday;
+
+    document.getElementById('booking-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!this.reportValidity()) return;
+      const status = document.getElementById('form-status');
+      status.textContent = 'Спасибо! Форма работает в демонстрационном режиме. Заявка не отправлена в ресторан — подключение приёма бронирований будет настроено после согласования контактов с владельцем.';
+      status.classList.add('visible');
+      status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
 </body>
 </html>
