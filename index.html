@@ -1,298 +1,367 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>БАРДАК — ресторан в Твери</title>
 
-\<html lang="ru">
-\<head>
-\<meta charset="UTF-8">
-\<meta name="viewport" content="width=device-width, initial-scale=1.0">
-\<title>БАРДАК — ресторан в Твери\</title>
-
-\<style>
-\* {
-&#x20; margin: 0;
-&#x20; padding: 0;
-&#x20; box-sizing: border-box;
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-&#x20; background: #171715;
-&#x20; color: white;
-&#x20; font-family: Arial, sans-serif;
+  background: #171715;
+  color: white;
+  font-family: Arial, sans-serif;
 }
 
 header {
-&#x20; padding: 25px 7%;
-&#x20; display: flex;
-&#x20; justify-content: space-between;
-&#x20; align-items: center;
+  padding: 25px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .logo {
-&#x20; font-size: 30px;
-&#x20; font-weight: 900;
-&#x20; color: #ff572d;
+  font-size: 30px;
+  font-weight: 900;
+  color: #ff572d;
 }
 
 nav a {
-&#x20; color: white;
-&#x20; text-decoration: none;
-&#x20; margin-left: 20px;
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
 }
 
-nav a\:hover { color: #ff572d; }
+nav a:hover {
+  color: #ff572d;
+}
 
 .hero {
-&#x20; min-height: 650px;
-&#x20; display: flex;
-&#x20; align-items: center;
-&#x20; padding: 80px 8%;
-&#x20; background:
-&#x20;   linear-gradient(90deg, #171715 5%, #17171599 70%),
-url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&auto=format&fit=crop") center/cover no-repeat;
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  padding: 80px 8%;
+  background:
+    linear-gradient(90deg, #171715 5%, #17171599 70%),
+    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&auto=format&fit=crop") center/cover no-repeat;
+}
 
-.hero-content { max-width: 750px; }
+.hero-content {
+  max-width: 750px;
+}
 
 .label {
-&#x20; color: #ff572d;
-&#x20; letter-spacing: 4px;
-&#x20; font-size: 13px;
+  color: #ff572d;
+  letter-spacing: 4px;
+  font-size: 13px;
 }
 
 h1 {
-&#x20; font-size: clamp(55px, 9vw, 110px);
-&#x20; line-height: .95;
-&#x20; margin: 25px 0;
+  font-size: clamp(55px, 9vw, 110px);
+  line-height: .95;
+  margin: 25px 0;
 }
 
-h1 span, .orange { color: #ff572d; }
+h1 span,
+.orange {
+  color: #ff572d;
+}
 
 .hero p {
-&#x20; color: #ddd;
-&#x20; line-height: 1.8;
+  color: #ddd;
+  line-height: 1.8;
 }
 
 .button {
-&#x20; display: inline-block;
-&#x20; margin-top: 30px;
-&#x20; padding: 17px 28px;
-&#x20; background: #ff572d;
-&#x20; color: #171715;
-&#x20; text-decoration: none;
-&#x20; font-weight: bold;
-&#x20; transition: .3s;
+  display: inline-block;
+  margin-top: 30px;
+  padding: 17px 28px;
+  background: #ff572d;
+  color: #171715;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .3s;
 }
 
-.button\:hover {
-&#x20; background: white;
-&#x20; transform: translateY(-4px);
+.button:hover {
+  background: white;
+  transform: translateY(-4px);
 }
 
-section { padding: 90px 8%; }
+section {
+  padding: 90px 8%;
+}
 
 .section-title {
-&#x20; font-size: 48px;
-&#x20; margin: 20px 0 35px;
+  font-size: 48px;
+  margin: 20px 0 35px;
 }
 
 .about-text {
-&#x20; max-width: 650px;
-&#x20; color: #aaa;
-&#x20; line-height: 2;
-&#x20; font-size: 17px;
+  max-width: 650px;
+  color: #aaa;
+  line-height: 2;
+  font-size: 17px;
 }
 
-.menu-section { background: #22221f; }
+.menu-section {
+  background: #22221f;
+}
 
 .cards {
-&#x20; display: grid;
-&#x20; grid-template-columns: repeat(2, 1fr);
-&#x20; gap: 25px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
 }
 
 .card {
-&#x20; background: #30302b;
-&#x20; overflow: hidden;
-&#x20; transition: .3s;
+  background: #30302b;
+  overflow: hidden;
+  transition: .3s;
 }
 
-.card\:hover { transform: translateY(-7px); }
+.card:hover {
+  transform: translateY(-7px);
+}
 
 .card img {
-&#x20; width: 100%;
-&#x20; height: 280px;
-&#x20; object-fit: cover;
-&#x20; display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
 }
 
-.card-info { padding: 25px; }
+.card-info {
+  padding: 25px;
+}
 
 .card h3 {
-&#x20; font-size: 25px;
-&#x20; margin-bottom: 12px;
+  font-size: 25px;
+  margin-bottom: 12px;
 }
 
 .card p {
-&#x20; color: #aaa;
-&#x20; line-height: 1.7;
+  color: #aaa;
+  line-height: 1.7;
 }
 
 .gallery {
-&#x20; display: grid;
-&#x20; grid-template-columns: 1fr 1fr;
-&#x20; gap: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
 
 .gallery img {
-&#x20; width: 100%;
-&#x20; height: 280px;
-&#x20; object-fit: cover;
-&#x20; display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
 }
 
 .contacts {
-&#x20; background: #ff572d;
-&#x20; color: #171715;
+  background: #ff572d;
+  color: #171715;
 }
 
 .contacts p {
-&#x20; margin: 20px 0;
-&#x20; font-size: 18px;
+  margin: 20px 0;
+  font-size: 18px;
 }
 
 .contacts .button {
-&#x20; background: #171715;
-&#x20; color: white;
+  background: #171715;
+  color: white;
 }
 
 footer {
-&#x20; padding: 35px;
-&#x20; text-align: center;
-&#x20; color: #888;
+  padding: 35px;
+  text-align: center;
+  color: #888;
 }
 
 @media(max-width: 650px) {
-&#x20; header {
-&#x20;   flex-direction: column;
-&#x20;   gap: 20px;
-&#x20; }
+  header {
+    flex-direction: column;
+    gap: 20px;
+  }
 
-&#x20; nav a {
-&#x20;   margin: 0 7px;
-&#x20;   font-size: 13px;
-&#x20; }
+  nav a {
+    margin: 0 7px;
+    font-size: 13px;
+  }
 
-&#x20; .hero {
-&#x20;   min-height: 600px;
-&#x20;   padding: 60px 7%;
-&#x20; }
+  .hero {
+    min-height: 600px;
+    padding: 60px 7%;
+  }
 
-&#x20; .cards, .gallery {
-&#x20;   grid-template-columns: 1fr;
-&#x20; }
+  .cards,
+  .gallery {
+    grid-template-columns: 1fr;
+  }
 
-&#x20; .section-title { font-size: 36px; }
+  .section-title {
+    font-size: 36px;
+  }
 
-&#x20; .card img, .gallery img {
-&#x20;   height: 230px;
-&#x20; }
+  .card img,
+  .gallery img {
+    height: 230px;
+  }
 }
-\</style>
+</style>
 
-\</head>
+</head>
 
-\<body>
+<body>
 
-\<header>
-&#x20; \<div class="logo">БАРДАК.\</div>
-&#x20; \<nav>
-&#x20;   \<a href="#about">О нас\</a>
-&#x20;   \<a href="#menu">Меню\</a>
-&#x20;   \<a href="#gallery">Фото\</a>
-&#x20;   \<a href="#contacts">Контакты\</a>
-&#x20; \</nav>
-\</header>
+<header>
+  <div class="logo">БАРДАК.</div>
 
-\<div class="hero">
-&#x20; \<div class="hero-content">
-&#x20;   \<div class="label">РЕСТОРАН · ТВЕРЬ\</div>
-&#x20;   \<h1>ВКУСНО.\<br>\<span>ШУМНО.\</span>\<br>ПО-СВОЕМУ.\</h1>
-&#x20;   \<p>Место для встреч, разговоров и любимых блюд.\</p>
-&#x20;   \<a href="#menu" class="button">ПОСМОТРЕТЬ МЕНЮ ↗️\</a>
-&#x20; \</div>
-\</div>
+  <nav>
+    <a href="#about">О нас</a>
+    <a href="#menu">Меню</a>
+    <a href="#gallery">Фото</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</header>
 
-\<section id="about">
-&#x20; \<div class="label">01 / О РЕСТОРАНЕ\</div>
-&#x20; \<h2 class="section-title">
-&#x20;   Не нужно повода.\<br>
-&#x20;   \<span class="orange">Просто приходите.\</span>
-&#x20; \</h2>
-&#x20; \<p class="about-text">
-&#x20;   Место для встреч с друзьями, вкусной еды и хорошего настроения.
-&#x20; \</p>
-\</section>
+<div class="hero">
+  <div class="hero-content">
 
-\<section class="menu-section" id="menu">
-&#x20; \<div class="label">02 / НАШЕ МЕНЮ\</div>
-&#x20; \<h2 class="section-title">
-&#x20;   Есть из чего \<span class="orange">выбрать.\</span>
-&#x20; \</h2>
+    <div class="label">РЕСТОРАН · ТВЕРЬ</div>
 
-&#x20; \<div class="cards">
-&#x20;   \<div class="card">
-&#x20;     \<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&auto=format&fit=crop" alt="Бургер">
-&#x20;     \<div class="card-info">
-&#x20;       \<h3>Бургеры\</h3>
-&#x20;       \<p>Сытные блюда для хорошего аппетита.\</p>
-&#x20;     \</div>
-&#x20;   \</div>
+    <h1>
+      ВКУСНО.<br>
+      <span>ШУМНО.</span><br>
+      ПО-СВОЕМУ.
+    </h1>
 
-<div class="card">
-  <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&auto=format&fit=crop" alt="Салат">
-  <div class="card-info">
-    <h3>Салаты</h3>
-    <p>Свежие ингредиенты и яркие сочетания.</p>
+    <p>Место для встреч, разговоров и любимых блюд.</p>
+
+    <a href="#menu" class="button">ПОСМОТРЕТЬ МЕНЮ ↗️</a>
+
   </div>
 </div>
 
-<div class="card">
-  <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=900&auto=format&fit=crop" alt="Горячее блюдо">
-  <div class="card-info">
-    <h3>Горячие блюда</h3>
-    <p>Для полноценного обеда или ужина.</p>
+<section id="about">
+
+  <div class="label">01 / О РЕСТОРАНЕ</div>
+
+  <h2 class="section-title">
+    Не нужно повода.<br>
+    <span class="orange">Просто приходите.</span>
+  </h2>
+
+  <p class="about-text">
+    Место для встреч с друзьями, вкусной еды и хорошего настроения.
+  </p>
+
+</section>
+
+<section class="menu-section" id="menu">
+
+  <div class="label">02 / НАШЕ МЕНЮ</div>
+
+  <h2 class="section-title">
+    Есть из чего <span class="orange">выбрать.</span>
+  </h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <img src="
+https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&auto=format&fit=crop" alt="Бургер">
+
+      <div class="card-info">
+        <h3>Бургеры</h3>
+        <p>Сытные блюда для хорошего аппетита.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&auto=format&fit=crop" alt="Салат">
+
+      <div class="card-info">
+        <h3>Салаты</h3>
+        <p>Свежие ингредиенты и яркие сочетания.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=900&auto=format&fit=crop" alt="Горячее блюдо">
+
+      <div class="card-info">
+        <h3>Горячие блюда</h3>
+        <p>Для полноценного обеда или ужина.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=900&auto=format&fit=crop" alt="Десерт">
+
+      <div class="card-info">
+        <h3>Десерты</h3>
+        <p>Сладкое завершение вечера.</p>
+      </div>
+    </div>
+
   </div>
-</div>
 
-<div class="card">
-  <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=900&auto=format&fit=crop" alt="Десерт">
-  <div class="card-info">
-    <h3>Десерты</h3>
-    <p>Сладкое завершение вечера.</p>
+  <p style="color:#aaa;margin-top:25px;font-size:12px">
+    Демонстрационные категории и фотографии. Меню нужно согласовать с рестораном.
+  </p>
+
+</section>
+
+<section id="gallery">
+
+  <div class="label">03 / АТМОСФЕРА</div>
+
+  <h2 class="section-title">
+    Встречаемся <span class="orange">за столом.</span>
+  </h2>
+
+  <div class="gallery">
+
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&auto=format&fit=crop" alt="Интерьер ресторана">
+
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&auto=format&fit=crop" alt="Зал ресторана">
+
   </div>
-</div>
 
-&#x20; \</div>
+</section>
 
-&#x20; \<p style="color:#aaa;margin-top:25px;font-size:12px">     Демонстрационные категории и фотографии. Меню нужно согласовать с рестораном.   \</p> \</section>
+<section class="contacts" id="contacts">
 
-\<section id="gallery">   \<div class="label">03 / АТМОСФЕРА\</div>   \<h2 class="section-title">     Встречаемся \<span class="orange">за столом.\</span>   \</h2>
+  <div class="label">04 / КОНТАКТЫ</div>
 
-&#x20; \<div class="gallery">     \<img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&auto=format&fit=crop" alt="Интерьер ресторана">     \<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&auto=format&fit=crop" alt="Зал ресторана">   \</div> \</section>
+  <h2 class="section-title">Ждём в гости!</h2>
 
-\<section class="contacts" id="contacts">
-&#x20; \<div class="label">04 / КОНТАКТЫ\</div>
-&#x20; \<h2 class="section-title">Ждём в гости!\</h2>
-&#x20; \<p>Тверь, ул. Луначарского, 32, корп. 1\</p>
-&#x20; \<p>Телефон необходимо уточнить у ресторана.\</p>
-&#x20; \<a class="button" href="https://yandex.ru/maps/?text=Тверь%20Луначарского%2032к1" target="\_blank">
-&#x20;   ПОСТРОИТЬ МАРШРУТ ↗️
-&#x20; \</a>
-\</section>
+  <p>Тверь, ул. Луначарского, 32, корп. 1</p>
 
-\<footer>
-&#x20; БАРДАК · ТВЕРЬ · ДЕМОНСТРАЦИОННЫЙ МАКЕТ
-\</footer>
+  <p>Телефон необходимо уточнить у ресторана.</p>
 
-\</body>
-\</html>
+  <a class="button"
+     href="https://yandex.ru/maps/?text=Тверь%20Луначарского%2032к1"
+     target="_blank">
+    ПОСТРОИТЬ МАРШРУТ ↗️
+  </a>
+
+</section>
+
+<footer>
+  БАРДАК · ТВЕРЬ · ДЕМОНСТРАЦИОННЫЙ МАКЕТ
+</footer>
+
+</body>
+</html>
