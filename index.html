@@ -1,367 +1,362 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>БАРДАК — ресторан в Твери</title>
-
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: #171715;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  padding: 25px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 30px;
-  font-weight: 900;
-  color: #ff572d;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 20px;
-}
-
-nav a:hover {
-  color: #ff572d;
-}
-
-.hero {
-  min-height: 650px;
-  display: flex;
-  align-items: center;
-  padding: 80px 8%;
-  background:
-    linear-gradient(90deg, #171715 5%, #17171599 70%),
-    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&auto=format&fit=crop") center/cover no-repeat;
-}
-
-.hero-content {
-  max-width: 750px;
-}
-
-.label {
-  color: #ff572d;
-  letter-spacing: 4px;
-  font-size: 13px;
-}
-
-h1 {
-  font-size: clamp(55px, 9vw, 110px);
-  line-height: .95;
-  margin: 25px 0;
-}
-
-h1 span,
-.orange {
-  color: #ff572d;
-}
-
-.hero p {
-  color: #ddd;
-  line-height: 1.8;
-}
-
-.button {
-  display: inline-block;
-  margin-top: 30px;
-  padding: 17px 28px;
-  background: #ff572d;
-  color: #171715;
-  text-decoration: none;
-  font-weight: bold;
-  transition: .3s;
-}
-
-.button:hover {
-  background: white;
-  transform: translateY(-4px);
-}
-
-section {
-  padding: 90px 8%;
-}
-
-.section-title {
-  font-size: 48px;
-  margin: 20px 0 35px;
-}
-
-.about-text {
-  max-width: 650px;
-  color: #aaa;
-  line-height: 2;
-  font-size: 17px;
-}
-
-.menu-section {
-  background: #22221f;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 25px;
-}
-
-.card {
-  background: #30302b;
-  overflow: hidden;
-  transition: .3s;
-}
-
-.card:hover {
-  transform: translateY(-7px);
-}
-
-.card img {
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
-  display: block;
-}
-
-.card-info {
-  padding: 25px;
-}
-
-.card h3 {
-  font-size: 25px;
-  margin-bottom: 12px;
-}
-
-.card p {
-  color: #aaa;
-  line-height: 1.7;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.gallery img {
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
-  display: block;
-}
-
-.contacts {
-  background: #ff572d;
-  color: #171715;
-}
-
-.contacts p {
-  margin: 20px 0;
-  font-size: 18px;
-}
-
-.contacts .button {
-  background: #171715;
-  color: white;
-}
-
 footer {
-  padding: 35px;
-  text-align: center;
-  color: #888;
+    padding: 35px;
+    text-align: center;
+    color: #888;
+    background: #171715;
 }
 
-@media(max-width: 650px) {
-  header {
-    flex-direction: column;
-    gap: 20px;
-  }
+/* АНИМАЦИЯ */
 
-  nav a {
-    margin: 0 7px;
-    font-size: 13px;
-  }
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
 
-  .hero {
-    min-height: 600px;
-    padding: 60px 7%;
-  }
-
-  .cards,
-  .gallery {
-    grid-template-columns: 1fr;
-  }
-
-  .section-title {
-    font-size: 36px;
-  }
-
-  .card img,
-  .gallery img {
-    height: 230px;
-  }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
+
+/* ПЛАНШЕТЫ */
+
+@media (max-width: 900px) {
+
+    .hero {
+        min-height: 700px;
+    }
+
+    .card img {
+        height: 260px;
+    }
+
+    .gallery img {
+        height: 270px;
+    }
+
+}
+
+/* ТЕЛЕФОНЫ */
+
+@media (max-width: 650px) {
+
+    header {
+        padding: 20px 5%;
+        flex-direction: column;
+        gap: 20px;
+        background: rgba(23,23,21,.85);
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 17px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 750px;
+        min-height: 100svh;
+        padding: 170px 7% 70px;
+    }
+
+    .hero::after {
+        background: linear-gradient(
+            90deg,
+            rgba(23,23,21,.85),
+            rgba(23,23,21,.55)
+        );
+    }
+
+    h1 {
+        font-size: clamp(48px, 12vw, 75px);
+        letter-spacing: -2px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    section {
+        padding: 75px 7%;
+    }
+
+    .cards,
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .card img {
+        height: 250px;
+    }
+
+    .gallery img {
+        height: 250px;
+    }
+
+    .section-title {
+        font-size: 36px;
+    }
+
+    .card-info {
+        padding: 22px;
+    }
+
+}
+
 </style>
-
 </head>
 
 <body>
 
-<header>
-  <div class="logo">БАРДАК.</div>
+<!-- ШАПКА -->
 
-  <nav>
-    <a href="#about">О нас</a>
-    <a href="#menu">Меню</a>
-    <a href="#gallery">Фото</a>
-    <a href="#contacts">Контакты</a>
-  </nav>
+<header>
+
+    <div class="logo">БАРДАК.</div>
+
+    <nav>
+        <a href="#about">О нас</a>
+        <a href="#menu">Меню</a>
+        <a href="#gallery">Фото</a>
+        <a href="#contacts">Контакты</a>
+    </nav>
+
 </header>
 
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+
 <div class="hero">
-  <div class="hero-content">
 
-    <div class="label">РЕСТОРАН · ТВЕРЬ</div>
+    <img
+        class="hero-bg"
+        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&auto=format&fit=crop"
+        alt="Интерьер ресторана"
+        fetchpriority="high"
+    >
 
-    <h1>
-      ВКУСНО.<br>
-      <span>ШУМНО.</span><br>
-      ПО-СВОЕМУ.
-    </h1>
+    <div class="hero-content">
 
-    <p>Место для встреч, разговоров и любимых блюд.</p>
+        <div class="label">РЕСТОРАН · ТВЕРЬ</div>
 
-    <a href="#menu" class="button">ПОСМОТРЕТЬ МЕНЮ ↗️</a>
+        <h1>
+            ВКУСНО.<br>
+            <span>ШУМНО.</span><br>
+            ПО-СВОЕМУ.
+        </h1>
 
-  </div>
+        <p>
+            Место для встреч, разговоров и любимых блюд.
+        </p>
+
+        <a href="#menu" class="button">
+            ПОСМОТРЕТЬ МЕНЮ ↗️
+        </a>
+
+    </div>
+
 </div>
+
+
+<!-- О РЕСТОРАНЕ -->
 
 <section id="about">
 
-  <div class="label">01 / О РЕСТОРАНЕ</div>
+    <div class="label">01 / О РЕСТОРАНЕ</div>
 
-  <h2 class="section-title">
-    Не нужно повода.<br>
-    <span class="orange">Просто приходите.</span>
-  </h2>
+    <h2 class="section-title">
+        Не нужно повода.<br>
+        <span class="orange">Просто приходите.</span>
+    </h2>
 
-  <p class="about-text">
-    Место для встреч с друзьями, вкусной еды и хорошего настроения.
-  </p>
+    <p class="about-text">
+        Место для встреч с друзьями, вкусной еды
+        и хорошего настроения.
+        Здесь можно забыть о повседневных заботах,
+        насладиться любимыми блюдами
+        и провести время в хорошей компании.
+    </p>
 
 </section>
+
+
+<!-- МЕНЮ -->
 
 <section class="menu-section" id="menu">
 
-  <div class="label">02 / НАШЕ МЕНЮ</div>
+    <div class="label">02 / НАШЕ МЕНЮ</div>
 
-  <h2 class="section-title">
-    Есть из чего <span class="orange">выбрать.</span>
-  </h2>
+    <h2 class="section-title">
+        Есть из чего <span class="orange">выбрать.</span>
+    </h2>
 
-  <div class="cards">
+    <div class="cards">
 
-    <div class="card">
-      <img src="
-https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&auto=format&fit=crop" alt="Бургер">
+        <div class="card">
 
-      <div class="card-info">
-        <h3>Бургеры</h3>
-        <p>Сытные блюда для хорошего аппетита.</p>
-      </div>
+            <img
+                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&auto=format&fit=crop"
+                alt="Аппетитный бургер"
+                loading="lazy"
+            >
+
+            <div class="card-info">
+                <h3>Бургеры</h3>
+                <p>
+                    Сытные блюда для хорошего аппетита.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <img
+                src="
+https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&auto=format&fit=crop"
+                alt="Свежий салат"
+                loading="lazy"
+            >
+
+            <div class="card-info">
+                <h3>Салаты</h3>
+                <p>
+                    Свежие ингредиенты и яркие сочетания.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <img
+                src="https://images.unsplash.com/photo-1544025162-d76694265947?w=900&auto=format&fit=crop"
+                alt="Горячее мясное блюдо"
+                loading="lazy"
+            >
+
+            <div class="card-info">
+                <h3>Горячие блюда</h3>
+                <p>
+                    Для полноценного обеда или ужина.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <img
+                src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=900&auto=format&fit=crop"
+                alt="Вкусный десерт"
+                loading="lazy"
+            >
+
+            <div class="card-info">
+                <h3>Десерты</h3>
+                <p>
+                    Сладкое завершение вечера.
+                </p>
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&auto=format&fit=crop" alt="Салат">
-
-      <div class="card-info">
-        <h3>Салаты</h3>
-        <p>Свежие ингредиенты и яркие сочетания.</p>
-      </div>
-    </div>
-
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=900&auto=format&fit=crop" alt="Горячее блюдо">
-
-      <div class="card-info">
-        <h3>Горячие блюда</h3>
-        <p>Для полноценного обеда или ужина.</p>
-      </div>
-    </div>
-
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=900&auto=format&fit=crop" alt="Десерт">
-
-      <div class="card-info">
-        <h3>Десерты</h3>
-        <p>Сладкое завершение вечера.</p>
-      </div>
-    </div>
-
-  </div>
-
-  <p style="color:#aaa;margin-top:25px;font-size:12px">
-    Демонстрационные категории и фотографии. Меню нужно согласовать с рестораном.
-  </p>
+    <p style="color:#aaa;margin-top:25px;font-size:12px">
+        Демонстрационные категории и фотографии.
+        Меню необходимо согласовать с рестораном.
+    </p>
 
 </section>
+
+
+<!-- ГАЛЕРЕЯ -->
 
 <section id="gallery">
 
-  <div class="label">03 / АТМОСФЕРА</div>
+    <div class="label">03 / АТМОСФЕРА</div>
 
-  <h2 class="section-title">
-    Встречаемся <span class="orange">за столом.</span>
-  </h2>
+    <h2 class="section-title">
+        Встречаемся <span class="orange">за столом.</span>
+    </h2>
 
-  <div class="gallery">
+    <div class="gallery">
 
-    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&auto=format&fit=crop" alt="Интерьер ресторана">
+        <div class="gallery-item">
 
-    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&auto=format&fit=crop" alt="Зал ресторана">
+            <img
+                src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000&auto=format&fit=crop"
+                alt="Красивый интерьер ресторана"
+                loading="lazy"
+            >
 
-  </div>
+        </div>
+
+        <div class="gallery-item">
+
+            <img
+                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000&auto=format&fit=crop"
+                alt="Зал ресторана"
+                loading="lazy"
+            >
+
+        </div>
+
+    </div>
 
 </section>
+
+
+<!-- КОНТАКТЫ -->
 
 <section class="contacts" id="contacts">
 
-  <div class="label">04 / КОНТАКТЫ</div>
+    <div class="label">04 / КОНТАКТЫ</div>
 
-  <h2 class="section-title">Ждём в гости!</h2>
+    <h2 class="section-title">
+        Ждём в гости!
+    </h2>
 
-  <p>Тверь, ул. Луначарского, 32, корп. 1</p>
+    <p>
+        Тверь, ул. Луначарского, 32, корп. 1
+    </p>
 
-  <p>Телефон необходимо уточнить у ресторана.</p>
+    <p>
+        Телефон необходимо уточнить у ресторана.
+    </p>
 
-  <a class="button"
-     href="https://yandex.ru/maps/?text=Тверь%20Луначарского%2032к1"
-     target="_blank">
-    ПОСТРОИТЬ МАРШРУТ ↗️
-  </a>
+    <a
+        class="button"
+        href="https://yandex.ru/maps/?text=Тверь%20Луначарского%2032к1"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        ПОСТРОИТЬ МАРШРУТ ↗️
+    </a>
 
 </section>
 
+
+<!-- ПОДВАЛ -->
+
 <footer>
-  БАРДАК · ТВЕРЬ · ДЕМОНСТРАЦИОННЫЙ МАКЕТ
+    БАРДАК · ТВЕРЬ · ДЕМОНСТРАЦИОННЫЙ МАКЕТ
 </footer>
+
 
 </body>
 </html>
