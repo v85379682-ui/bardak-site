@@ -7,6 +7,7 @@
   <meta name="description" content="БАРДАК — ресторан в Твери на улице Луначарского. Меню, контакты и переход к заказу через VK.">
   <title>БАРДАК — ресторан в Твери</title>
   <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://images.pexels.com">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -156,7 +157,7 @@
   <main>
     <div class="hero">
       <img class="hero-bg"
-        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=85"
+        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=85" data-fallback="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=2000"
         alt="Интерьер ресторана" fetchpriority="high">
       <div class="hero-content">
         <div class="label">РЕСТОРАН · ТВЕРЬ</div>
@@ -180,19 +181,19 @@
       <h2 class="section-title">Выбирай, что <span class="orange">по вкусу.</span></h2>
       <div class="cards">
         <article class="card">
-          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85" alt="Бургер — иллюстративное фото" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85" data-fallback="https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Бургер — иллюстративное фото" loading="lazy">
           <div class="card-info"><h3>Бургеры</h3><p>С говядиной, курицей и свининой.</p></div>
         </article>
         <article class="card">
-          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85" alt="Блюдо на гриле — иллюстративное фото" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85" data-fallback="https://images.pexels.com/photos/675951/pexels-photo-675951.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Блюдо на гриле — иллюстративное фото" loading="lazy">
           <div class="card-info"><h3>Шашлык и гриль</h3><p>Свинина, цыплёнок и индейка на гриле.</p></div>
         </article>
         <article class="card">
-          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=85" alt="Закуски — иллюстративное фото" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=85" data-fallback="https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Закуски — иллюстративное фото" loading="lazy">
           <div class="card-info"><h3>Street-food</h3><p>Сет «Бардак», Мюнхенская тарелка и открытая шаварма.</p></div>
         </article>
         <article class="card">
-          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85" alt="Салат — иллюстративное фото" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85" data-fallback="https://images.pexels.com/photos/1211887/pexels-photo-1211887.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Салат — иллюстративное фото" loading="lazy">
           <div class="card-info"><h3>Салаты</h3><p>Классические и авторские сочетания.</p></div>
         </article>
       </div>
@@ -260,8 +261,8 @@
       <div class="label">04 / АТМОСФЕРА</div>
       <h2 class="section-title">Встречаемся <span class="orange">за столом.</span></h2>
       <div class="gallery">
-        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=85" alt="Интерьер ресторана" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85" alt="Зал ресторана" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=85" data-fallback="https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Интерьер ресторана" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85" data-fallback="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Зал ресторана" loading="lazy">
       </div>
     </section>
 
@@ -281,6 +282,15 @@
 
   <footer>БАРДАК · ТВЕРЬ · ПРЕЗЕНТАЦИОННЫЙ МАКЕТ · НЕ ОФИЦИАЛЬНЫЙ САЙТ</footer>
   <script>
+    // If Unsplash is unavailable, try the equivalent illustrative image hosted by Pexels.
+    document.querySelectorAll('img[data-fallback]').forEach((img) => {
+      img.addEventListener('error', function () {
+        if (this.dataset.fallback && this.src !== this.dataset.fallback) {
+          this.src = this.dataset.fallback;
+        }
+      }, { once: true });
+    });
+
     // Demo only: no booking request is transmitted or stored.
     const bookingDate = document.getElementById('booking-date');
     const today = new Date();
